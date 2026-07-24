@@ -1,0 +1,11 @@
+# Entornos virtuales y dependencias
+venv/
+__pycache__/
+.env
+
+# Logs y datos locales
+logs/
+pgdata/
+
+# Power BI o temporales
+*.bak
