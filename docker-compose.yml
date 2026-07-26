@@ -49,6 +49,18 @@ services:
       - "8080:80"
     depends_on:
       - postgres
+  
+  metabase:
+    image: metabase/metabase:latest
+    container_name: weather_metabase
+    ports:
+      - "3000:3000"
+    environment:
+      - MB_DB_TYPE=h2
+    networks:
+      - default
+    restart: unless-stopped
 
 volumes:
   pgdata:
+
