@@ -15,7 +15,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./sql/init.sql:/docker-entrypoint-initdb.d/schema.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-etl_user}"]
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d weather_dw"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -32,7 +32,7 @@ services:
       DB_USER: ${POSTGRES_USER:-etl_user}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-etl_pass}
       DB_NAME: ${POSTGRES_DB:-weather_dw}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY}
     volumes:
       - ./src:/app/src
       - ./logs:/app/logs
