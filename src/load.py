@@ -9,7 +9,7 @@ para un ETL productivo y confiable.
 import logging
 import pandas as pd
 from sqlalchemy import text
-from db import get_engine
+from Db import get_engine
 
 logger = logging.getLogger(__name__)
 
